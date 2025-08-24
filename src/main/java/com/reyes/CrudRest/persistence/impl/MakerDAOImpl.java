@@ -18,13 +18,13 @@ public class MakerDAOImpl implements IMakerDAO {
 
     @Override
     public List<Maker> findAll() {
-        return (List<Maker>)Makerrepository.findAll();
+        return (List<Maker>)makerrepository.findAll();
 
     }
 
     @Override
     public Optional<Maker> findById(Long id) {
-        return(List<Maker>) makerrepository.findById(id);
+        return  makerrepository.findById(id);
     }
 
     @Override
