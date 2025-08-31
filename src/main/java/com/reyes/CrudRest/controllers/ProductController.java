@@ -21,7 +21,7 @@ public class ProductController {
 
 @GetMapping("/find/{id}")
 public ResponseEntity<?> findById(@PathVariable Long id){
-    Optional<Product> productOptional=productServices.finById(id);
+    Optional<Product> productOptional=productServices.findById(id);
 
     if (productOptional.isPresent()) {
         Product product= productOptional.get();
@@ -70,8 +70,31 @@ public ResponseEntity<?> save(@RequestBody  ProductDTO productDTO) throws URISyn
 }
 
 @PutMapping("/update/{id}")
-public ResponseEntity<?> Update(){
-   public ResponseEntity<?> update (@PatchMapping Long id, )
+public ResponseEntity<?> Update(@PathVariable Long id,@RequestBody ProductDTO productoDTO){
+
+       Optional<Product> productOptional=productServices.findById(id);
+
+       if(productOptional.isPresent()){
+           Product product = productOptional.get();
+           product.setName(productoDTO.getName());
+           product.setPrice(productoDTO.getPrice());
+           product.setMaker(productoDTO.getMaker());
+
+           productServices.save(product);
+           return ResponseEntity.ok("PRODUCTO ACTUALIZADO");
+       }
+return ResponseEntity.notFound().build();
+}
+
+
+@DeleteMapping("/delete/{id}")
+public ResponseEntity<?> deleteById(@PathVariable Long id){
+
+    if(id!= null){
+        productServices.deleteById(id);
+        return ResponseEntity.ok("PRODUCTO ELIMINADO");
+    }
+    return ResponseEntity.notFound().build();
 }
 
 }

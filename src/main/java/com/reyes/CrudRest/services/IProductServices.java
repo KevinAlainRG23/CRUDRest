@@ -8,11 +8,11 @@ import java.util.Optional;
 
 public interface IProductServices {
    List<Product> findAll();
-   Optional<Product> finById( Long id);
+   Optional<Product> findById( Long id);
 
        void save(Product product);
 
-       void daleteByid(Long id);
+       void deleteById(Long id);
 
 
 

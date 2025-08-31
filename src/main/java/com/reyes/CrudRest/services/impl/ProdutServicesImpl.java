@@ -23,7 +23,7 @@ public class ProdutServicesImpl implements IProductServices {
     }
 
     @Override
-    public Optional<Product> finById(Long id) {
+    public Optional<Product> findById(Long id) {
         return productDAO.findById(id);
     }
 
@@ -33,7 +33,7 @@ productDAO.save(product);
     }
 
     @Override
-    public void daleteByid(Long id) {
+    public void deleteById(Long id) {
 productDAO.deleteById(id);
     }
 }
