@@ -13,7 +13,7 @@ public interface IMakerServices {
 
     void save(Maker maker);
 
-    void deleteyId(Long id);
+    void deleteById(Long id);
 
 
 }

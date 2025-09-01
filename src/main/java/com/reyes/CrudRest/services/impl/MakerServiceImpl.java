@@ -2,15 +2,17 @@ package com.reyes.CrudRest.services.impl;
 
 import com.reyes.CrudRest.entities.Maker;
 import com.reyes.CrudRest.persistence.IMakerDAO;
+import com.reyes.CrudRest.services.IMakerServices;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 
 @Service
-public class MakerServiceImpl implements IMakerDAO {
+public class MakerServiceImpl implements IMakerServices {
 
-
+@Autowired
     private IMakerDAO makerDAO;
 
     @Override
